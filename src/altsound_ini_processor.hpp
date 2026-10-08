@@ -66,6 +66,8 @@ public:
 	bool usingLoopPoints() const;
 	// Return parsed duck release time
 	unsigned int getDuckReleaseMs() const;
+	// Return parsed duck stacking flag
+	bool stackDucking() const;
 
 private: // functions
 
@@ -104,6 +106,7 @@ private: // data
 	unsigned int skip_count = 0;
 	bool use_loop_points = false;
 	unsigned int duck_release_ms = 0;
+	bool stack_ducking = false;
 };
 
 // ----------------------------------------------------------------------------
@@ -149,6 +152,12 @@ inline bool AltsoundIniProcessor::usingLoopPoints() const {
 
 inline unsigned int AltsoundIniProcessor::getDuckReleaseMs() const {
 	return duck_release_ms;
+}
+
+// ----------------------------------------------------------------------------
+
+inline bool AltsoundIniProcessor::stackDucking() const {
+	return stack_ducking;
 }
 
 #endif // ALTSOUND_INI_PROCESSOR_H
