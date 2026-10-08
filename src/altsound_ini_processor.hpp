@@ -64,6 +64,8 @@ public:
 
 	// Return parsed loop points flag
 	bool usingLoopPoints() const;
+	// Return parsed duck stacking flag
+	bool stackDucking() const;
 
 private: // functions
 
@@ -101,6 +103,7 @@ private: // data
 	string altsound_format;
 	unsigned int skip_count = 0;
 	bool use_loop_points = false;
+	bool stack_ducking = false;
 };
 
 // ----------------------------------------------------------------------------
@@ -140,6 +143,12 @@ inline unsigned int AltsoundIniProcessor::getSkipCount() const {
 
 inline bool AltsoundIniProcessor::usingLoopPoints() const {
 	return use_loop_points;
+}
+
+// ----------------------------------------------------------------------------
+
+inline bool AltsoundIniProcessor::stackDucking() const {
+	return stack_ducking;
 }
 
 #endif // ALTSOUND_INI_PROCESSOR_H
