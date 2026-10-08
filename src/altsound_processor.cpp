@@ -920,6 +920,7 @@ float AltsoundProcessor::getMinDucking(const AltsoundStreamInfo* target, const b
 	ALT_INDENT;
 
 	float min_ducking = 1.0f;
+	float lowest = 1.0f; // lowest single ducking, whose stream sets the release ramp
 	int num_x_streams = 0;
 	by = nullptr;
 
@@ -943,10 +944,15 @@ float AltsoundProcessor::getMinDucking(const AltsoundStreamInfo* target, const b
 				continue;
 			}
 
-			if (stream->ducking < min_ducking) {
-				min_ducking = stream->ducking;
+			if (stream->ducking < lowest) {
+				lowest = stream->ducking;
 				by = stream;
 			}
+			if (stackDucking())
+				// overlapping ducks add up (in dB)
+				min_ducking *= std::min(stream->ducking, 1.0f);
+			else
+				min_ducking = lowest;
 		}
 	}
 	ALT_INFO(0, "Num active streams: %d", num_x_streams);
